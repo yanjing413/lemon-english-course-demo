@@ -17,20 +17,25 @@ import {
   Star,
   Train,
 } from "@phosphor-icons/react";
-import audioManifest from "./generated-audio-manifest.json";
+import rawAudioManifest from "./generated-audio-manifest.json";
+
+const assetUrl = (path) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
+const audioManifest = Object.fromEntries(
+  Object.entries(rawAudioManifest).map(([label, path]) => [label, assetUrl(path)]),
+);
 
 const avatar = {
-  Alex: "/assets/lemon/alex-avatar.png",
-  Mia: "/assets/lemon/mia-avatar.png",
-  Director: "/assets/lemon/director-avatar.png",
-  "Old Man": "/assets/lemon/old-man-avatar.png",
+  Alex: assetUrl("/assets/lemon/alex-avatar.png"),
+  Mia: assetUrl("/assets/lemon/mia-avatar.png"),
+  Director: assetUrl("/assets/lemon/director-avatar.png"),
+  "Old Man": assetUrl("/assets/lemon/old-man-avatar.png"),
 };
 
 // Every entry is one fixed-size subtitle page. Long speaker turns are split at
 // natural sentence or clause boundaries so the bottom bar never changes size.
 const scenes = [
   {
-    background: "/assets/lemon/scene-1-community-center.png",
+    background: assetUrl("/assets/lemon/scene-1-community-center.png"),
     alt: "Alex and Mia outside the community activity center",
     lines: [
       { speaker: "Mia", text: "Alex! You are here! I have been waiting for ten minutes." },
@@ -44,7 +49,7 @@ const scenes = [
     ],
   },
   {
-    background: "/assets/lemon/scene-2-meeting-room.png",
+    background: assetUrl("/assets/lemon/scene-2-meeting-room.png"),
     alt: "The director welcomes residents to the community meeting",
     lines: [
       { speaker: "Director", text: "Good morning, everyone! Welcome to our monthly community meeting." },
@@ -55,7 +60,7 @@ const scenes = [
     ],
   },
   {
-    background: "/assets/lemon/scene-3-purpose.png",
+    background: assetUrl("/assets/lemon/scene-3-purpose.png"),
     alt: "The director explains the purpose of the culture festival",
     lines: [
       { speaker: "Director", text: "Our community has grown a lot in recent years." },
@@ -69,7 +74,7 @@ const scenes = [
     ],
   },
   {
-    background: "/assets/lemon/scene-4-history.png",
+    background: assetUrl("/assets/lemon/scene-4-history.png"),
     alt: "An elderly resident shares an old photograph of the community",
     lines: [
       { speaker: "Old Man", text: "I have lived in this community for thirty years." },
@@ -84,7 +89,7 @@ const scenes = [
     ],
   },
   {
-    background: "/assets/lemon/scene-5-before-volunteer.png",
+    background: assetUrl("/assets/lemon/scene-5-before-volunteer.png"),
     alt: "The director asks for volunteers at the community meeting",
     lines: [
       { speaker: "Director", text: "We need volunteers to help organize the festival." },
@@ -112,24 +117,24 @@ const sightWordList = ["community", "culture", "tradition", "custom", "society"]
 const finalPlanOrder = ["Family traditions", "Western culture"];
 
 const countries = [
-  { name: "China", image: "/assets/lemon/flag-china.png", answer: "Chinese New Year" },
-  { name: "USA", image: "/assets/lemon/flag-usa.png", answer: "Thanksgiving" },
-  { name: "India", image: "/assets/lemon/flag-india.png", answer: "Diwali" },
+  { name: "China", image: assetUrl("/assets/lemon/flag-china.png"), answer: "Chinese New Year" },
+  { name: "USA", image: assetUrl("/assets/lemon/flag-usa.png"), answer: "Thanksgiving" },
+  { name: "India", image: assetUrl("/assets/lemon/flag-india.png"), answer: "Diwali" },
 ];
 
 const festivals = [
-  { name: "Diwali", image: "/assets/lemon/diwali.png" },
-  { name: "Chinese New Year", image: "/assets/lemon/chinese-new-year.png" },
-  { name: "Thanksgiving", image: "/assets/lemon/thanksgiving.png" },
+  { name: "Diwali", image: assetUrl("/assets/lemon/diwali.png") },
+  { name: "Chinese New Year", image: assetUrl("/assets/lemon/chinese-new-year.png") },
+  { name: "Thanksgiving", image: assetUrl("/assets/lemon/thanksgiving.png") },
 ];
 
 const choiceActivities = {
   2: {
     question: "What makes communities stronger?",
     options: [
-      { label: "Different cultures", image: "/assets/lemon/scene-3-purpose.png", correct: true },
-      { label: "More buildings", image: "/assets/lemon/choice-city-buildings.png" },
-      { label: "Fewer people", image: "/assets/lemon/choice-fewer-people.png" },
+      { label: "Different cultures", image: assetUrl("/assets/lemon/scene-3-purpose.png"), correct: true },
+      { label: "More buildings", image: assetUrl("/assets/lemon/choice-city-buildings.png") },
+      { label: "Fewer people", image: assetUrl("/assets/lemon/choice-fewer-people.png") },
     ],
     correct: "Yes! Different cultures make communities stronger.",
     wrong: "Look at the people again.",
@@ -137,9 +142,9 @@ const choiceActivities = {
   3: {
     question: "Which picture shows the community now?",
     options: [
-      { label: "Picture one", image: "/assets/lemon/choice-past-community.png" },
-      { label: "Picture two", image: "/assets/lemon/scene-5-volunteers.png", correct: true },
-      { label: "Picture three", image: "/assets/lemon/choice-city-buildings.png" },
+      { label: "Picture one", image: assetUrl("/assets/lemon/choice-past-community.png") },
+      { label: "Picture two", image: assetUrl("/assets/lemon/scene-5-volunteers.png"), correct: true },
+      { label: "Picture three", image: assetUrl("/assets/lemon/choice-city-buildings.png") },
     ],
     correct: "Correct! This is the community now.",
     wrong: "Listen again. Which picture shows now?",
@@ -173,7 +178,7 @@ const lessonOneModules = [
   {
     number: 1,
     title: "Interactive Story",
-    image: "/assets/lemon/scene-1-community-center.png",
+    image: assetUrl("/assets/lemon/scene-1-community-center.png"),
     ready: true,
     intro: "周六早晨，Alex 和 Mia 作为学生代表走进一场特别的社区会议。来自不同文化的人们为什么聚在一起？他们又会为国际文化节做出什么决定？一起去会议现场看看吧！",
     goals: ["听懂社区会议中的主要信息", "认识不同文化与传统", "在互动中完成故事任务"],
@@ -183,7 +188,7 @@ const lessonOneModules = [
   {
     number: 2,
     title: "Vocabulary",
-    image: "/assets/lemon/chinese-new-year.png",
+    image: assetUrl("/assets/lemon/chinese-new-year.png"),
     intro: "从一个小社区到整个社会，这五个词会帮助你说清楚人们如何一起生活、分享文化，并保留自己的传统与习俗。",
     goals: ["掌握 5 个社会主题核心词", "区分 culture、tradition 与 custom", "在真实语境中听懂并使用词汇"],
     focus: ["society 社会", "community 社区", "culture 文化", "tradition 传统", "custom 习俗"],
@@ -192,7 +197,7 @@ const lessonOneModules = [
   {
     number: 3,
     title: "Sentence Patterns",
-    image: "/assets/lemon/scene-3-purpose.png",
+    image: assetUrl("/assets/lemon/scene-3-purpose.png"),
     intro: "只说 I think 还不够！这一关会教你像小小演讲家一样，更清楚、更正式地说出自己的观点。",
     goals: ["学会两种正式观点表达", "根据话题选择合适句型", "用完整句子说明自己的看法"],
     focus: ["From my perspective…", "As far as I am concerned…"],
@@ -201,7 +206,7 @@ const lessonOneModules = [
   {
     number: 4,
     title: "Grammar",
-    image: "/assets/lemon/choice-past-community.png",
+    image: assetUrl("/assets/lemon/choice-past-community.png"),
     intro: "社区过去是什么样、现在发生什么、未来又会怎样？用正确的时态，才能把时间线讲清楚。",
     goals: ["复习一般现在时", "复习一般过去时", "用一般将来时谈计划"],
     focus: ["一般现在时：描述事实", "一般过去时：讲述变化", "一般将来时：讨论计划"],
@@ -210,7 +215,7 @@ const lessonOneModules = [
   {
     number: 5,
     title: "Final Challenge",
-    image: "/assets/lemon/scene-5-volunteers.png",
+    image: assetUrl("/assets/lemon/scene-5-volunteers.png"),
     intro: "故事、词汇、句型和语法都准备好了！接受最终任务，帮助 Alex 和 Mia 完成国际文化节计划。",
     goals: ["综合运用本课核心词汇", "用观点句型完成表达", "根据时间选择正确时态"],
     focus: ["Vocabulary", "Speaking", "Grammar"],
@@ -267,7 +272,7 @@ function CourseJourney({ screen, selectedModule, moduleStars, onOpenUnit, onOpen
           <JourneyHeader eyebrow="MY COURSES" title="Lemon English" />
           <div className="journey-scene home-scene">
             <div className="home-course-card">
-              <img src="/assets/lemon/scene-1-community-center.png" alt="The Big Meeting lesson" />
+              <img src={assetUrl("/assets/lemon/scene-1-community-center.png")} alt="The Big Meeting lesson" />
               <div><span>LEVEL 6</span><h2>Railway Adventure</h2><p>12 Units · 60 Lessons</p></div>
               <button type="button" onClick={onResumeCourse}>Continue <CaretRight weight="bold" /></button>
             </div>
@@ -347,7 +352,7 @@ function CourseJourney({ screen, selectedModule, moduleStars, onOpenUnit, onOpen
               ))}
             </div>
           </div>
-          <footer className="journey-footer lesson-footer"><img src="/assets/lemon/alex-avatar.png" alt="Alex" /><div><b>Lesson 1 · The Big Meeting</b><span>重要会议 · Ready to start</span></div><button type="button" onClick={onOpenLesson}>Open Lesson <CaretRight weight="bold" /></button></footer>
+          <footer className="journey-footer lesson-footer"><img src={assetUrl("/assets/lemon/alex-avatar.png")} alt="Alex" /><div><b>Lesson 1 · The Big Meeting</b><span>重要会议 · Ready to start</span></div><button type="button" onClick={onOpenLesson}>Open Lesson <CaretRight weight="bold" /></button></footer>
         </section>
       </main>
     );
@@ -500,7 +505,7 @@ export function App() {
   const words = useMemo(() => current.text.split(" "), [current.text]);
   const anyActivityOpen = festivalOpen || choiceOpen !== null || peopleOpen;
   const sceneBackground = sceneIndex === 4 && handRaised
-    ? "/assets/lemon/scene-5-volunteers.png"
+    ? assetUrl("/assets/lemon/scene-5-volunteers.png")
     : scene.background;
 
   useEffect(() => {
